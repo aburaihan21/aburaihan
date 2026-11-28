@@ -1,0 +1,81 @@
+{
+  "site": { "accent": "#0b6e78", "photo": "assets/photo.jpg", "logo": "", "favicon_text": "AR" },
+  "name": "Abu Raihan",
+  "role": "Environmental Scientist: Remote Sensing, GIS and Coastal Resilience",
+  "location": "Dhaka, Bangladesh",
+  "email": "abu.raihan.esdm@gmail.com",
+  "cv_pdf": "Abu_Raihan_CV.pdf",
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/YOUR-USERNAME" },
+    { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=YOUR-ID" },
+    { "label": "GitHub", "url": "https://github.com/YOUR-USERNAME" }
+  ],
+  "modes": {
+    "phd": {
+      "label": "PhD / Academic",
+      "headline": "Satellite data and field evidence for coastal climate adaptation",
+      "sub": "M.Sc. in Environmental Science (CGPA 3.95/4.00) and a research fellowship at the Nansen Environmental and Remote Sensing Center. Looking for a funded PhD position.",
+      "cta": "Read my research",
+      "cta_link": "#research",
+      "order": ["research", "education", "experience", "publications", "skills", "more", "contact"]
+    },
+    "job": {
+      "label": "Jobs / Industry",
+      "headline": "GIS and remote sensing analyst for climate-resilient planning",
+      "sub": "Hands-on with ArcGIS Pro, QGIS, Google Earth Engine and Python, in research and development projects with BRAC, JAGO NARI and GMGI Solutions.",
+      "cta": "See my experience",
+      "cta_link": "#experience",
+      "order": ["experience", "skills", "research", "education", "more", "publications", "contact"]
+    }
+  },
+  "highlights": [
+    { "value": "3.95 / 4.00", "label": "M.Sc. CGPA" },
+    { "value": "1990–2024", "label": "Satellite time series analysed for my B.Sc. thesis" },
+    { "value": "4", "label": "Organisations worked with" },
+    { "value": "6.5", "label": "IELTS overall" }
+  ],
+  "about": [
+    "I study how coastal ecosystems and communities respond to climate stress, combining Earth observation (Google Earth Engine, Landsat, Sentinel, CMEMS), GIS and Python-based modelling with fieldwork in coastal Bangladesh.",
+    "From March to September 2026 I was a Research Fellow at the Nansen Environmental and Remote Sensing Center in Bergen, Norway."
+  ],
+  "interests": ["Satellite remote sensing", "Coastal and aquatic ecosystems", "Nature-based solutions and limits to adaptation", "Climate-induced migration", "Machine learning for environmental time series"],
+  "experience": [
+    { "role": "Research Fellow", "org": "Nansen Environmental and Remote Sensing Center", "place": "Bergen, Norway", "dates": "Mar 2026 – Sep 2026", "tags": ["Research"],
+      "points": ["Assessed hydrological, tidal and ecological similarity to select control sites.", "Processed multi-year CMEMS chlorophyll-a, turbidity/TSM, KD490 and SST data (reprojection, masking, clipping).", "Built monthly time series per site and modelled them with machine learning in Python.", "Produced trend maps (cartopy, geopandas, ArcGIS Pro), seasonal decomposition plots and extreme-event charts."] },
+    { "role": "Project Assistant, Local Adaptation Plan and Action", "org": "JAGO NARI", "place": "Rangabali, Patuakhali", "dates": "Jul 2025 – Sep 2025", "tags": ["Development", "Research"],
+      "points": ["Ran Focus Group Discussions and Key Informant Interviews with community groups and government officials.", "Analysed data in SPSS and Excel to identify indicators of local adaptation.", "Organised inception and validation events with officials, donors and local representatives.", "Prepared the final report for donor submission."] },
+    { "role": "GIS Analyst, Climate Resilient Master Plan, Cox's Bazar", "org": "GMGI Solutions Limited", "place": "Dhaka, Bangladesh", "dates": "Dec 2024 – Apr 2025", "tags": ["GIS", "Development"],
+      "points": ["Trained GIS operators in ArcGIS Pro (digitisation, georeferencing, topology, ModelBuilder).", "Analysed UAV imagery and GNSS RTK data in ArcGIS Pro and QGIS.", "Managed GIS teams and trained them in QField, KoboCollect and Esri Field Maps.", "Developed and maintained GIS databases; wrote progress reports."] },
+    { "role": "Intern, Locally Led Adaptation project", "org": "BRAC", "place": "Patuakhali, Bangladesh", "dates": "Feb 2024 – Aug 2024", "tags": ["GIS", "Development"],
+      "points": ["Designed a field geospatial data collection method and presented it.", "Produced hazard, community and risk maps; analysed household survey data.", "Assisted with the final project report."] }
+  ],
+  "research": [
+    { "title": "Limits to Adaptation for Nature-Based Solutions in Coastal Bangladesh", "meta": "M.Sc. thesis, 2025", "image": "assets/project1.jpg",
+      "summary": "Identified key determinants of nature-based solutions, ran bipartite network analysis in Python and estimated adaptation-limit thresholds with a percentile breakdown method.", "link": "" },
+    { "title": "Co-management and Natural Resource Conservation", "meta": "B.Sc. thesis, 2024", "image": "assets/project2.jpg",
+      "summary": "Random Forest and CART classification of Landsat and Sentinel imagery in Google Earth Engine at five-year intervals (1990–2024), with field validation and regression.", "link": "" },
+    { "title": "Climate-Induced Migration in Barishal City", "meta": "Research and Training Center, PSTU, 2022–2023", "image": "",
+      "summary": "Documented drivers of migration and how climate stress shapes livelihood vulnerability; recommended urban DRR and livelihood interventions.", "link": "" },
+    { "title": "Climate and Disaster Resilience Mapping, Khulna and Barisal", "meta": "Research and Training Center, PSTU, 2020–2021", "image": "",
+      "summary": "Mapped climate-sensitive zones and exposed infrastructure; produced greenery and built-up indices in QGIS.", "link": "" },
+    { "title": "Climate-Induced Salinity and Rice Production", "meta": "Research Assistant, Agronomy, PSTU, 2022–2023", "image": "",
+      "summary": "Mapped salinity intrusion zones and crop vulnerability; produced NDVI, NDSI and NDWI maps.", "link": "" }
+  ],
+  "education": [
+    { "degree": "M.Sc. in Environmental Science", "school": "Patuakhali Science and Technology University", "dates": "2024 – 2026", "detail": "CGPA 3.95 / 4.00" },
+    { "degree": "B.Sc. in Environmental Science and Disaster Management", "school": "Patuakhali Science and Technology University", "dates": "2019 – 2024", "detail": "CGPA 3.735 / 4.00" }
+  ],
+  "publications": [
+    { "text": "Rahman, M. S., Raihan, A., Ahmed, M. T. F., Hasan, M. M., & Siddeqa, M. (2022). Land Use and Land Cover Change Using Remote Sensing and GIS: A Case Study on Bakerganj Upazila, Barishal, Bangladesh. Journal of Patuakhali Science and Technology, 12, 1-17.", "url": "" }
+  ],
+  "skills": [
+    { "group": "Spatial analysis", "items": ["ArcGIS Pro", "QGIS", "Google Earth Engine", "geemap", "SNAP"] },
+    { "group": "Programming", "items": ["Python", "R", "C"] },
+    { "group": "Analysis", "items": ["SPSS", "MS Excel", "HEC-RAS (fundamental)", "LaTeX"] },
+    { "group": "Field data", "items": ["KoboToolbox", "ODK Collect", "QField", "Esri Field Maps"] }
+  ],
+  "awards": ["Dean's Merit List Award, 2022–2023", "2nd place, Poster Presentation, Global Climate Talk Conference, 2024", "Education Board Scholarship, Bangladesh Ministry of Education, 2011–2013"],
+  "languages": ["English: fluent working proficiency (IELTS 6.5, 5 Oct 2024)", "Bangla: native"],
+  "service": ["Vice President, Upokul Students Welfare Association (2023–2024)", "Educational Secretary, Green Environment Movement PSTU (2020–2021)", "Events Plan Programmer, Eco-network PSTU (2020–2022)"],
+  "references": "Available on request."
+}

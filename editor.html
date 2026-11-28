@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit website content</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:1rem 1.2rem 6rem;background:#f4f7f8;color:#10212a}
+h1{font-size:1.4rem}fieldset{border:1px solid #cdd9de;border-radius:8px;margin:.8rem 0;background:#fff}legend{font-weight:600;text-transform:capitalize}
+label{display:block;font-size:.8rem;color:#52646e;margin-top:.5rem;text-transform:capitalize}
+input,textarea{width:100%;padding:.45rem;border:1px solid #cdd9de;border-radius:6px;font:inherit}input[type=color]{width:70px;height:34px;padding:2px}
+details{border:1px solid #e0e8eb;border-radius:6px;margin:.5rem 0;padding:.4rem .7rem}summary{cursor:pointer;font-weight:500}
+button{cursor:pointer;border:1px solid #cdd9de;background:#fff;border-radius:6px;padding:.35rem .7rem;font:inherit;margin:.3rem .3rem 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #cdd9de;padding:.7rem 1.2rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.bar .p{background:#0b6e78;color:#fff;border:0}.row{display:flex;gap:.4rem;align-items:center}.row input{flex:1}.hint{font-size:.8rem;color:#52646e}
+</style></head><body>
+<h1>Edit your website</h1>
+<p class="hint">Change anything below, click <b>Download content.json</b>, then upload that file to GitHub (replace the old one). Photos: put image files in the <code>assets</code> folder on GitHub and type the path (e.g. <code>assets/photo.jpg</code>) in the photo or image fields.</p>
+<div id="f"></div>
+<div class="bar"><button class="p" id="dl">Download content.json</button><button id="ld">Load a saved content.json</button><input type="file" id="fi" accept=".json" hidden><span class="hint" id="st"></span></div>
+<script>
+let D;const $=s=>document.querySelector(s);
+const blank=v=>typeof v==='string'?'':Array.isArray(v)?[]:typeof v==='object'&&v?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,blank(x)])):v;
+const lab=k=>k.replace(/_/g,' ');
+function node(o,k,box){const v=o[k];
+ if(typeof v==='string'){const l=document.createElement('label');l.textContent=lab(k);const long=v.length>70||['summary','text','sub'].includes(k);
+  const i=document.createElement(long?'textarea':'input');if(long)i.rows=3;if(k==='accent')i.type='color';i.value=v;i.oninput=()=>o[k]=i.value;l.append(i);box.append(l)}
+ else if(Array.isArray(v)){const fs=document.createElement('fieldset'),lg=document.createElement('legend');lg.textContent=lab(k);fs.append(lg);const draw=()=>{[...fs.children].slice(1).forEach(c=>c.remove());
+   v.forEach((it,i)=>{const rm=document.createElement('button');rm.textContent='Remove';rm.onclick=()=>{v.splice(i,1);draw()};
+    if(typeof it==='string'){const r=document.createElement('div');r.className='row';const inp=document.createElement('input');inp.value=it;inp.oninput=()=>v[i]=inp.value;r.append(inp,rm);fs.append(r)}
+    else{const d=document.createElement('details');const s=document.createElement('summary');s.textContent=Object.values(it).find(x=>typeof x==='string'&&x)||'(new item)';d.append(s);Object.keys(it).forEach(kk=>node(it,kk,d));d.append(rm);fs.append(d)}});
+   const add=document.createElement('button');add.textContent='+ Add';add.onclick=()=>{v.push(v.length?blank(v[0]):'');draw()};fs.append(add)};draw();box.append(fs)}
+ else if(v&&typeof v==='object'){const fs=document.createElement('fieldset'),lg=document.createElement('legend');lg.textContent=lab(k);fs.append(lg);Object.keys(v).forEach(kk=>node(v,kk,fs));box.append(fs)}}
+function build(){const f=$('#f');f.innerHTML='';Object.keys(D).forEach(k=>node(D,k,f))}
+fetch('content.json').then(r=>r.json()).then(d=>{D=d;build()}).catch(()=>$('#st').textContent='Open via Live Server or GitHub Pages, or use "Load a saved content.json".');
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='content.json';a.click();$('#st').textContent='Downloaded. Upload it to GitHub.'};
+$('#ld').onclick=()=>$('#fi').click();$('#fi').onchange=e=>e.target.files[0].text().then(t=>{D=JSON.parse(t);build()});
+</script></body></html>
