@@ -9,7 +9,11 @@ const tags = (arr) => (arr && arr.length ? `<div class="tags">${arr.map(t => `<s
 const ICONS = { linkedin:"in", scholar:"🎓", github:"🐙", researchgate:"RG", orcid:"ID", mail:"✉️", globe:"🌐" };
 
 function render() {
-  const S = window.SITE, p = S.profile;
+  // SITE is defined in data.js. Read it directly (not only via window.SITE,
+  // because `const SITE` does not attach to window on its own).
+  const S = (typeof SITE !== "undefined" ? SITE : window.SITE);
+  if (!S) { console.error("data.js did not load — SITE is missing"); return; }
+  const p = S.profile;
 
   /* --- Hide disabled sections + build menu --- */
   S.sections.forEach(s => {

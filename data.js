@@ -47,7 +47,7 @@ const SITE = {
 
     // 👉 PHOTO: put your photo at assets/profile.jpg
     // If the file is missing, your initials "AR" show instead.
-    photo: "assets/profile.jpeg",
+    photo: "assets/profile.jpg",
 
     // 👉 CV DOWNLOAD: this file is already in assets/
     cvFile: "assets/Abu_Raihan_CV.pdf",
@@ -323,4 +323,6 @@ const SITE = {
   ]
 };
 
+// IMPORTANT: `const SITE` above does NOT automatically become window.SITE,
+// but script.js reads it from there. This line exposes it — do not delete it.
 window.SITE = SITE;
