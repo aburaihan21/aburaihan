@@ -47,7 +47,7 @@ const SITE = {
 
     // 👉 PHOTO: put your photo at assets/profile.jpg
     // If the file is missing, your initials "AR" show instead.
-    photo: "assets/profile.jpg",
+    photo: "assets/profile.jpeg",
 
     // 👉 CV DOWNLOAD: this file is already in assets/
     cvFile: "assets/Abu_Raihan_CV.pdf",
@@ -322,3 +322,5 @@ const SITE = {
     { name: "Dr. Ranith R.", role: "Scientist, Dept. of Environmental Science", org: "Nansen Environmental and Remote Sensing Center, Kochi, India", phone: "+91 79943 29574", email: "rajranith@nerci.in" }
   ]
 };
+
+window.SITE = SITE;
