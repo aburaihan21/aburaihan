@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abu Raihan — Environmental Scientist | GIS & Remote Sensing</title>
+<meta name="description" content="Portfolio of Abu Raihan — Environmental Scientist, GIS & Remote Sensing Researcher. Climate resilience, nature-based solutions and geospatial analysis.">
+<!-- Leaflet map (Footprint) — free, no key needed -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home">AR<span>.</span></a>
+  <nav id="nav" aria-label="Main navigation"><!-- built from data.js SECTIONS --></nav>
+  <div class="top-actions">
+    <button id="themeBtn" title="Dark / light mode" aria-label="Toggle dark mode">🌙</button>
+    <button id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HOME ================= -->
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-photo" id="photoWrap"><!-- photo or initials, from data.js --></div>
+      <div>
+        <p class="eyebrow" id="heroLocation"></p>
+        <h1 id="heroName"></h1>
+        <p class="hero-title" id="heroTitle"></p>
+        <p class="hero-tag" id="heroTag"></p>
+        <p class="hero-about" id="heroAbout"></p>
+        <div class="hero-btns">
+          <a id="cvBtn" class="btn primary" href="assets/Abu_Raihan_CV.pdf" download>⬇ Download CV</a>
+          <a class="btn ghost" href="#contact">Get in touch →</a>
+        </div>
+        <div class="socials" id="socials"></div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <h2 class="small-h">Skills at a glance</h2>
+      <div id="skills" class="skills"></div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education" class="section">
+    <div class="wrap">
+      <h2>Education</h2>
+      <p class="sub">Degrees, grades and theses — edit in <code>data.js → education</code></p>
+      <div id="educationList" class="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ================= INDUSTRY ================= -->
+  <section id="industry" class="section alt">
+    <div class="wrap">
+      <h2>Industry</h2>
+      <p class="sub">Professional experience — edit in <code>data.js → industry</code></p>
+      <div id="industryList" class="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section id="research" class="section">
+    <div class="wrap">
+      <h2>Research</h2>
+      <p class="sub">Research experience — edit in <code>data.js → research</code></p>
+      <div class="search-row">
+        <input id="researchSearch" type="search" placeholder="Search research, e.g. “Google Earth Engine”…" aria-label="Search research">
+      </div>
+      <div id="researchList" class="cards"></div>
+      <h3 class="small-h">Publications</h3>
+      <div id="pubList" class="pubs"></div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" class="section alt">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">Selected projects — edit in <code>data.js → projects</code></p>
+      <div class="search-row">
+        <input id="projectSearch" type="search" placeholder="Search projects, e.g. “migration”…" aria-label="Search projects">
+        <div id="projectTags" class="tag-filters"></div>
+      </div>
+      <div id="projectList" class="cards"></div>
+      <p id="projectEmpty" class="empty" hidden>No project matches that search.</p>
+    </div>
+  </section>
+
+  <!-- ================= GRANTS ================= -->
+  <section id="grants" class="section">
+    <div class="wrap">
+      <h2>Grants</h2>
+      <p class="sub">Funding &amp; grants — edit in <code>data.js → grants</code></p>
+      <div id="grantList" class="cards"></div>
+    </div>
+  </section>
+
+  <!-- ================= AWARD & ECA ================= -->
+  <section id="awards" class="section alt">
+    <div class="wrap">
+      <h2>Award &amp; ECA</h2>
+      <p class="sub">Awards, honours &amp; extra-curricular activities</p>
+      <div class="two-col">
+        <div>
+          <h3 class="small-h">🏆 Awards &amp; Honours</h3>
+          <div id="awardList" class="award-list"></div>
+        </div>
+        <div>
+          <h3 class="small-h">🌱 Extra-Curricular Activities</h3>
+          <div id="ecaList" class="award-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTPRINT ================= -->
+  <section id="footprint" class="section">
+    <div class="wrap">
+      <h2>Footprint</h2>
+      <p class="sub">Where I have worked &amp; studied — edit in <code>data.js → footprint</code>. Click a pin for details.</p>
+      <div id="map" aria-label="Map of places worked"></div>
+      <div id="footprintList" class="foot-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="section alt">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">The fastest way to reach me is email.</p>
+      <div class="two-col">
+        <div class="contact-card">
+          <p><strong>Email</strong><br><a id="contactEmail" href=""></a></p>
+          <p><strong>Phone / WhatsApp</strong><br><a id="contactPhone" href=""></a></p>
+          <p><strong>Location</strong><br><span id="contactLocation"></span></p>
+          <div class="socials" id="contactSocials"></div>
+          <a id="contactCvBtn" class="btn primary" href="assets/Abu_Raihan_CV.pdf" download>⬇ Download CV</a>
+        </div>
+        <div>
+          <h3 class="small-h">References</h3>
+          <div id="refList"></div>
+          <p class="fine">References are listed with their permission on the CV. Contact them only for professional references.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD NEW SECTIONS HERE
+       To add a section: copy any <section id="..."> block above,
+       change the id + heading, add the id to SECTIONS in data.js,
+       and add a tiny render block in script.js (copy an existing one). -->
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span id="footName"></span>
+    <span>Built with plain HTML + <code>data.js</code> — no build step. Host it free on GitHub Pages. See <code>README.md</code> to customise.</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
