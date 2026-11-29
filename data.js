@@ -38,7 +38,13 @@ const SITE = {
 
   /* ---------- PROFILE — Home section ---------- */
   profile: {
-    name: "Abu Raihan",
+    name: "ABU RAIHAN",
+    // 👉 LOGO (top-left): text shown as the logo. Change "AR" to anything,
+    // e.g. "Abu" or "AR — GIS". If logoImage below is set, the image wins.
+    logoText: "",
+    // 👉 LOGO IMAGE (optional): put a logo file in assets/ e.g. assets/logo.png
+    // and set this to "assets/logo.png". Leave "" to keep the text logo.
+    logoImage: "assets/profile.jpeg",
     title: "Environmental Scientist  •  GIS & Remote Sensing Researcher",
     tagline: "Climate resilience, nature-based solutions and geospatial analysis for coastal Bangladesh — and beyond.",
     location: "Dhaka, Bangladesh",
@@ -47,7 +53,7 @@ const SITE = {
 
     // 👉 PHOTO: put your photo at assets/profile.jpg
     // If the file is missing, your initials "AR" show instead.
-    photo: "assets/profile.jpg",
+    photo: "assets/profile.jpeg",
 
     // 👉 CV DOWNLOAD: this file is already in assets/
     cvFile: "assets/Abu_Raihan_CV.pdf",
